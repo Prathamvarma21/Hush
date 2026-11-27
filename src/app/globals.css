@@ -1,0 +1,78 @@
+@import "tailwindcss";
+
+@theme {
+  --color-hush-pink: #DB859F;
+  --color-hush-rose: #F2B4C6;
+  --color-hush-blush: #FCE8EE;
+  --color-hush-chrome: #BFC1C5;
+  --color-hush-ink: #111111;
+  --color-hush-white: #FFFFFF;
+
+  --font-display: var(--font-syne), "Helvetica Neue", Arial, sans-serif;
+  --font-sans: var(--font-jakarta), "Helvetica Neue", Arial, sans-serif;
+  --font-editorial: var(--font-instrument), Georgia, serif;
+}
+
+@layer base {
+  html {
+    background-color: #FFFFFF;
+    color: #111111;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background-color: #FFFFFF;
+    color: #111111;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background-color: #DB859F;
+    color: #FFFFFF;
+  }
+}
+
+/* Custom subtle editorial scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #FFFFFF;
+}
+::-webkit-scrollbar-thumb {
+  background: #F2B4C6;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #DB859F;
+}
+
+/* Reduced motion safety */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Editorial arch shape for Section 04 product cards */
+.hush-arch-frame {
+  border-top-left-radius: 9999px;
+  border-top-right-radius: 9999px;
+  border-bottom-left-radius: 28px;
+  border-bottom-right-radius: 28px;
+}
+
+/* Editorial curved pill button transition */
+.hush-pill-transition {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.3s ease,
+    color 0.3s ease,
+    border-color 0.3s ease;
+}
